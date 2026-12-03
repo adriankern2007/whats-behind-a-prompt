@@ -1,5 +1,7 @@
 # What's Behind a Prompt?
 
+**Live site: https://adriankern2007.github.io/whats-behind-a-prompt/**
+
 An interactive, scrolling website that follows one AI request down through six layers:
 **the machine → power → water → earth → people → the ledger.** Each layer asks the same two
 questions: *who benefits?* and *who pays?*
