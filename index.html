@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What's Behind a Prompt?</title>
+  <meta name="description" content="Follow one AI request down through the data center, the grid, the water, the earth, and the people whose work trained the model.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23141824'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%235b6cff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-stage="cloud">
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- Layer navigation -->
+  <nav class="rail" aria-label="Layers">
+    <ol class="rail-list" id="railList"></ol>
+  </nav>
+
+  <!-- The receipt: prints line items as you descend -->
+  <aside class="receipt" id="receipt" aria-label="Your receipt">
+    <div class="receipt-paper" id="receiptPaper">
+      <div class="r-title">WHAT'S BEHIND<br>A PROMPT</div>
+      <div class="r-sub">itemized · open 24/7</div>
+      <div class="r-rule"></div>
+      <div class="r-row"><span>ORDER</span><span id="rOrder">#0000</span></div>
+      <div class="r-row"><span>DATE</span><span id="rDate"></span></div>
+      <div class="r-item">ITEM <span data-prompt="80">"write a poem about my cat"</span></div>
+      <div class="r-row r-price"><span>PRICE TO YOU</span><span>$0.00</span></div>
+      <div class="r-rule"></div>
+      <div class="r-lines" id="rLines" aria-live="polite"></div>
+      <div class="r-barcode" id="rBarcode" aria-hidden="true"></div>
+    </div>
+  </aside>
+  <button class="receipt-fab" id="receiptFab" aria-controls="receipt" aria-expanded="false">
+    Receipt <span class="badge" id="receiptCount">0</span>
+  </button>
+
+  <main>
+
+    <!-- ============ 00 · THE PROMPT ============ -->
+    <section class="stage stage--cloud" id="cloud" data-stage="cloud">
+      <div class="sky" aria-hidden="true">
+        <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+        <span class="cloud c4"></span><span class="cloud c5"></span>
+      </div>
+      <div class="inner hero">
+        <p class="eyebrow">A descent in six layers</p>
+        <h1>What's behind<br>a <em>prompt</em>?</h1>
+        <p class="lede">It feels weightless. Send one, then follow it down.</p>
+        <div class="hero-layers" aria-hidden="true">
+          <span><i data-ico="server"></i>Machine</span>
+          <span><i data-ico="bolt"></i>Power</span>
+          <span><i data-ico="drop"></i>Water</span>
+          <span><i data-ico="pick"></i>Earth</span>
+          <span><i data-ico="pen"></i>People</span>
+        </div>
+
+        <form class="chat" id="chatForm" autocomplete="off">
+          <div class="chat-thread" id="chatThread"></div>
+          <div class="chat-box">
+            <textarea id="promptInput" rows="1" maxlength="140" aria-label="Type a prompt"></textarea>
+            <button type="submit" class="send" aria-label="Send prompt">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="chips" id="chips"></div>
+        </form>
+
+        <a class="scroll-cue" href="#machine"><span>or just scroll</span><i></i></a>
+      </div>
+    </section>
+
+    <!-- ============ 01 · THE MACHINE ============ -->
+    <section class="stage stage--machine" id="machine" data-stage="machine">
+      <div class="ghost-num" aria-hidden="true">01</div>
+      <div class="inner">
+        <header class="stage-head reveal">
+          <div class="kicker"><span class="k-num">01</span><span>The Machine</span><span class="k-line"></span></div>
+          <h2>Your words land in a <em>building</em>.</h2>
+          <p class="deck">A warehouse of chips running 24/7. Each one draws up to 700&nbsp;W, about what a microwave uses.</p>
+        </header>
+
+        <figure class="rack-room reveal">
+          <div class="rack-hud"><span class="dot-live"></span><span>PROCESSING</span><span class="rack-prompt" data-prompt="48">"write a poem about my cat"</span></div>
+          <div class="racks" id="racks"></div>
+          <figcaption>The bright flashes are your prompt.</figcaption>
+        </figure>
+
+        <div class="stats">
+          <div class="stat reveal">
+            <div class="big"><span data-count="4.4" data-decimals="1">0</span>%</div>
+            <p>of US electricity went to data centers in 2023</p>
+            <cite>LBNL, 2024</cite>
+          </div>
+          <div class="stat reveal">
+            <div class="big">6.7–12%</div>
+            <p>expected by 2028</p>
+            <cite>LBNL, 2024</cite>
+          </div>
+          <div class="stat reveal">
+            <div class="big">~<span data-count="945">0</span> TWh</div>
+            <p>worldwide by 2030, more than all of Japan uses</p>
+            <cite>IEA, Energy and AI, 2025</cite>
+          </div>
+        </div>
+
+        <div class="equiv reveal">
+          <h3 class="mini-h">Power draw, counted in homes</h3>
+          <div class="eq-row">
+            <div class="eq-left"><i data-ico="server"></i><span><b>Old server rack</b><small>~8 kW</small></span></div>
+            <div class="eq-sign">=</div>
+            <div class="houses" data-n="7"></div>
+          </div>
+          <div class="eq-row hot">
+            <div class="eq-left"><i data-ico="server"></i><span><b>AI rack</b><small>~120 kW</small></span></div>
+            <div class="eq-sign">=</div>
+            <div class="houses" data-n="100"></div>
+          </div>
+          <p class="note"><i data-ico="house"></i> = one average US home, running all day (~1.2 kW)</p>
+        </div>
+
+        <div class="where reveal">
+          <div class="where-row">
+            <span class="where-k">Usually built in</span>
+            <span class="pin-chip"><i data-ico="pin"></i>N. Virginia</span>
+            <span class="pin-chip"><i data-ico="pin"></i>Oregon</span>
+            <span class="pin-chip"><i data-ico="pin"></i>Iowa</span>
+            <span class="pin-chip"><i data-ico="pin"></i>Texas</span>
+            <span class="pin-chip"><i data-ico="pin"></i>Arizona</span>
+          </div>
+          <div class="where-row">
+            <span class="where-k">Because of</span>
+            <span class="why-chip">cheap land</span><span class="why-chip">cheap power</span><span class="why-chip">tax breaks</span>
+          </div>
+        </div>
+
+        <div class="ledger" data-ledger="machine"></div>
+      </div>
+    </section>
+
+    <!-- ============ 02 · POWER ============ -->
+    <section class="stage stage--power" id="power" data-stage="power">
+      <div class="ghost-num" aria-hidden="true">02</div>
+      <div class="inner">
+        <header class="stage-head reveal">
+          <div class="kicker"><span class="k-num">02</span><span>Power</span><span class="k-line"></span></div>
+          <h2>It runs on <em>someone's</em> grid.</h2>
+          <p class="deck">Every answer is electricity. How much? Nobody outside the companies can check.</p>
+        </header>
+      </div>
+
+      <svg class="towers" id="towers" viewBox="0 0 1200 270" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
+
+      <div class="inner">
+        <div class="estimates reveal">
+          <h3 class="mini-h">One text prompt, in watt-hours. Depends who's counting.</h3>
+          <div class="strip" id="strip"></div>
+          <ul class="est-list" id="estList"></ul>
+          <p class="note">More than 10× apart. Longer answers, “reasoning” models, images and video all cost more.</p>
+        </div>
+
+        <div class="scaler panel reveal">
+          <div class="scaler-left">
+            <h3 class="mini-h">Now multiply</h3>
+            <input type="range" id="scaleRange" min="0" max="3" step="1" value="0" aria-label="How many prompts">
+            <ol class="stops" id="stops"></ol>
+          </div>
+          <div class="scaler-right" aria-live="polite">
+            <div class="so-top">
+              <div>
+                <div class="so-n" id="soN"></div>
+                <div class="so-big" id="soBig"></div>
+              </div>
+              <div class="so-co2" id="soCo2"></div>
+            </div>
+            <div class="so-pic" id="soPic"></div>
+            <div class="so-eq" id="soEq"></div>
+          </div>
+        </div>
+
+        <h3 class="mini-h reveal" style="margin-top:80px">Who pays for the power?</h3>
+        <div class="tiles">
+          <div class="tile reveal">
+            <i data-ico="bill"></i>
+            <div class="tile-big">×9</div>
+            <p>jump in grid capacity prices for 65 million people on the PJM grid in 2024. Data centers were a major driver.</p>
+          </div>
+          <div class="tile reveal">
+            <i data-ico="factory"></i>
+            <div class="tile-big">~35</div>
+            <p>gas turbines ran for xAI's supercomputer in South Memphis, at first without air permits.</p>
+          </div>
+          <div class="tile reveal">
+            <i data-ico="house"></i>
+            <div class="tile-big">120 homes</div>
+            <p>for a year: the power used just to <em>train</em> GPT-3. Newer models don't say.</p>
+          </div>
+        </div>
+
+        <div class="ledger" data-ledger="power"></div>
+      </div>
+    </section>
+
+    <!-- ============ 03 · WATER ============ -->
+    <section class="stage stage--water" id="water" data-stage="water">
+      <canvas class="ripples" id="ripples" aria-hidden="true"></canvas>
+      <div class="ghost-num" aria-hidden="true">03</div>
+      <div class="inner">
+        <header class="stage-head reveal">
+          <div class="kicker"><span class="k-num">03</span><span>Water</span><span class="k-line"></span></div>
+          <h2>It <em>drinks</em>.</h2>
+          <p class="deck">Chips make heat. Evaporating water is the cheap way to get rid of it, and that water doesn't come back.</p>
+        </header>
+
+        <div class="bottle-widget panel reveal">
+          <div class="bottle-fig">
+            <svg id="bottle" viewBox="0 0 160 360" aria-hidden="true">
+              <defs>
+                <clipPath id="bottleClip"><path d="M62 34 H98 V58 Q98 72 110 82 Q134 100 134 130 V318 Q134 344 108 344 H52 Q26 344 26 318 V130 Q26 100 50 82 Q62 72 62 58 Z"/></clipPath>
+              </defs>
+              <g clip-path="url(#bottleClip)">
+                <g id="waterG" class="water-g">
+                  <path class="wave" d="M-160 0 Q-140 -7 -120 0 T-80 0 T-40 0 T0 0 T40 0 T80 0 T120 0 T160 0 T200 0 T240 0 T280 0 T320 0 V420 H-160 Z"/>
+                </g>
+              </g>
+              <path class="bottle-outline" d="M62 34 H98 V58 Q98 72 110 82 Q134 100 134 130 V318 Q134 344 108 344 H52 Q26 344 26 318 V130 Q26 100 50 82 Q62 72 62 58 Z"/>
+              <path class="bottle-ridge" d="M26 170 H134 M26 262 H134"/>
+              <rect class="bottle-cap" x="58" y="8" width="44" height="26" rx="4"/>
+            </svg>
+            <div class="bottle-label">500 mL</div>
+          </div>
+          <div class="bottle-ctrl">
+            <h3 class="mini-h">Fill a bottle, one prompt at a time</h3>
+            <div class="seg" role="group" aria-label="How to count water">
+              <button type="button" class="on" data-mode="google">Cooling only<small>Google, 2025</small></button>
+              <button type="button" data-mode="li">+ Power-plant water<small>Li et al., 2023</small></button>
+            </div>
+            <div class="readout">
+              <div><span class="n" id="wCount">0</span><small>prompts</small></div>
+              <div><span class="n" id="wMl">0</span><small id="wUnit">mL of water</small></div>
+              <div><span class="n" id="wBottles">0</span><small>bottles filled</small></div>
+            </div>
+            <div class="btns">
+              <button type="button" class="btn primary" data-add="1">Ask again</button>
+              <button type="button" class="btn" data-add="10">+10</button>
+              <button type="button" class="btn" data-add="100">+100</button>
+              <button type="button" class="btn ghost" data-add="0">Reset</button>
+            </div>
+            <div class="minis" id="minis" aria-hidden="true"></div>
+            <p class="note" id="wNote"></p>
+          </div>
+        </div>
+
+        <div class="viz-stats">
+          <div class="vs reveal">
+            <div class="pools" id="pools"></div>
+            <div class="vs-big">6.1B gallons</div>
+            <p>used by Google's data centers in 2023. That's about 9,200 Olympic pools.</p>
+            <cite>Google 2024 Environmental Report</cite>
+          </div>
+          <div class="vs reveal">
+            <svg class="donut" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="donut-bg" cx="60" cy="60" r="48"/>
+              <circle class="donut-fg" cx="60" cy="60" r="48" style="--p:29"/>
+              <text x="60" y="68" text-anchor="middle">29%</text>
+            </svg>
+            <p>of an entire town's water went to Google: The Dalles, Oregon, 2021.</p>
+            <cite>The Oregonian, 2022</cite>
+          </div>
+          <div class="vs reveal">
+            <div class="vbars" aria-hidden="true">
+              <div class="vbar" style="--h:100"><span>2021</span></div>
+              <div class="vbar hot" style="--h:134"><b>+34%</b><span>2022</span></div>
+            </div>
+            <p>Microsoft's water use in a single year, as it built out AI.</p>
+            <cite>Microsoft report, via AP</cite>
+          </div>
+        </div>
+
+        <h3 class="mini-h reveal">Where the water comes from</h3>
+        <div class="places" id="places"></div>
+
+        <div class="ledger" data-ledger="water"></div>
+      </div>
+    </section>
+
+    <!-- ============ 04 · EARTH ============ -->
+    <section class="stage stage--earth" id="earth" data-stage="earth">
+      <svg class="strata" id="strata" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="ghost-num" aria-hidden="true">04</div>
+      <div class="inner">
+        <header class="stage-head reveal">
+          <div class="kicker"><span class="k-num">04</span><span>Earth</span><span class="k-line"></span></div>
+          <h2>It is <em>made of</em> the ground.</h2>
+          <p class="deck">Before a chip can think, a mountain has to move. Dozens of elements from four continents, for a machine that lasts about five years.</p>
+        </header>
+
+        <div class="ptable-wrap reveal">
+          <h3 class="mini-h">The periodic table of a prompt. Tap an element.</h3>
+          <div class="ptable-grid">
+            <div class="ptable" id="ptable"></div>
+            <div class="el-detail panel" id="elDetail" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <article class="story panel reveal">
+          <div class="story-year">2021</div>
+          <div class="story-body">
+            <p class="kicker-sm">Taiwan · worst drought in 50+ years</p>
+            <h3>The drought that chose chips.</h3>
+            <div class="vs-pair">
+              <div class="vs-side lose"><i data-ico="wheat"></i><b>Farmland</b><span>✕ irrigation cut</span></div>
+              <div class="vs-side win"><i data-ico="chip"></i><b>Chip fabs</b><span>✓ kept running</span></div>
+            </div>
+          </div>
+        </article>
+
+        <div class="stats">
+          <div class="stat reveal">
+            <div class="big"><span data-count="62">0</span>M t</div>
+            <p>of e-waste in 2022</p>
+            <div class="recycle" style="--p:22"><span></span></div>
+            <div class="recycle-key"><b>22% recycled</b><span>78% not tracked</span></div>
+            <cite>Global E-waste Monitor 2024</cite>
+          </div>
+          <div class="stat reveal">
+            <div class="big">+1.2–5M t</div>
+            <p>more e-waste from generative AI by 2030</p>
+            <cite>Wang et al., Nature Comp. Sci., 2024</cite>
+          </div>
+          <div class="stat reveal">
+            <div class="big">~5 yrs</div>
+            <p>of useful life Amazon now gives its servers, cut from 6 because AI moves so fast</p>
+            <div class="life" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i data-ico="trash"></i></div>
+            <cite>Amazon, Q4 2024 results</cite>
+          </div>
+        </div>
+
+        <div class="ledger" data-ledger="earth"></div>
+      </div>
+    </section>
+
+    <!-- ============ 05 · PEOPLE ============ -->
+    <section class="stage stage--people" id="people" data-stage="people">
+      <div class="fragments" id="fragments" aria-hidden="true"></div>
+      <div class="ghost-num" aria-hidden="true">05</div>
+      <div class="inner">
+        <header class="stage-head reveal">
+          <div class="kicker"><span class="k-num">05</span><span>People</span><span class="k-line"></span></div>
+          <h2>It learned from <em>us</em>.</h2>
+          <p class="deck">The deepest layer is human work: books, art, code, posts. Most of it was taken without asking.</p>
+        </header>
+
+        <div class="shelf-wrap reveal">
+          <div class="shelf-head">
+            <h3 class="mini-h">Books3: books copied from a pirate library to train AI</h3>
+            <span class="shelf-count" id="shelfCount">0 × 1,000</span>
+          </div>
+          <div class="shelf" id="shelf"></div>
+          <p class="shelf-caption" id="shelfCaption"><b>1 spine = 1,000 books</b>Hover or tap a spine.</p>
+        </div>
+
+        <div class="laion reveal">
+          <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+          <div class="laion-text">
+            <div class="vs-big"><span data-count="5.85" data-decimals="2">0</span> billion</div>
+            <p>images scraped from the web for one dataset (LAION-5B), artists' portfolios included.</p>
+            <div class="laion-key"><span class="tile-sw"></span>1 tile ≈ 15 million images</div>
+            <div class="laion-years"><i data-ico="clock"></i><span><b>185 years</b> to look at each one for a single second</span></div>
+            <cite>Schuhmann et al., 2022</cite>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="reveal">
+            <h3 class="mini-h">Then people noticed</h3>
+            <ol class="timeline" id="timeline"></ol>
+          </div>
+          <div class="split-right">
+            <div class="panel workers reveal">
+              <i data-ico="eye"></i>
+              <div class="tile-big">&lt;$2/hr</div>
+              <p>paid to workers in Kenya to read and label the worst of the internet, so the chatbot stays polite.</p>
+              <cite>TIME, January 2023</cite>
+            </div>
+            <figure class="panel quote reveal">
+              <blockquote>“A major, unjust threat to the livelihoods of the people behind those works.”</blockquote>
+              <figcaption><b>30,000+</b> writers, artists, musicians and actors signed this about training AI on their work without a license.</figcaption>
+              <cite>Statement on AI Training, Oct 2024</cite>
+            </figure>
+            <div class="panel three-cs reveal">
+              <p class="kicker-sm">What would make it fair</p>
+              <div class="cs-row">
+                <div class="cs"><i data-ico="user"></i><b>Consent</b><span>ask first</span></div>
+                <div class="cs"><i data-ico="pen"></i><b>Credit</b><span>name the source</span></div>
+                <div class="cs"><i data-ico="dollar"></i><b>Compensation</b><span>pay for use</span></div>
+              </div>
+              <p class="cs-note">Music already works this way: licenses pay songwriters when their songs get played.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ledger" data-ledger="people"></div>
+      </div>
+    </section>
+
+    <!-- ============ 06 · THE LEDGER ============ -->
+    <section class="stage stage--ledger" id="ledger" data-stage="ledger">
+      <div class="ghost-num" aria-hidden="true">06</div>
+      <div class="inner">
+        <header class="stage-head reveal">
+          <div class="kicker"><span class="k-num">06</span><span>The Ledger</span><span class="k-line"></span></div>
+          <h2>Profit pools in <em>one</em> place.</h2>
+          <p class="deck">The costs land everywhere else.</p>
+        </header>
+
+        <div class="map-wrap reveal">
+          <div class="map-legend" id="mapLegend"></div>
+          <div class="map" id="map">
+            <svg id="mapSvg" viewBox="0 0 720 270" aria-label="World map of where one prompt's costs land"></svg>
+            <div class="map-tip" id="mapTip" hidden></div>
+          </div>
+          <div class="map-count" id="mapCount"></div>
+        </div>
+
+        <h3 class="mini-h reveal" style="margin-top:110px">Now weigh it. Click a name to change how much it counts.</h3>
+        <div class="weigh reveal">
+          <div class="weigh-col" id="wBenefits"><h4><span class="arr">↑</span> Benefits</h4><div class="w-list"></div></div>
+          <div class="weigh-scale">
+            <svg id="scaleSvg" viewBox="0 -30 600 400" aria-hidden="true"></svg>
+            <p class="verdict" id="verdict"></p>
+            <p class="verdict-sub" id="verdictSub"></p>
+            <p class="chose" id="choseLine"></p>
+          </div>
+          <div class="weigh-col cost" id="wCosts"><h4><span class="arr">↓</span> Costs</h4><div class="w-list"></div></div>
+        </div>
+
+        <div class="paradox reveal">
+          <p class="kicker-sm">The paradox of development</p>
+          <p class="paradox-line">A tool that saves you minutes can cost people who never chose it.</p>
+          <div class="contrast">
+            <div class="ct gain"><h4>Benefits</h4><span>concentrated</span><span>immediate</span><span>visible</span></div>
+            <div class="ct-vs">vs</div>
+            <div class="ct cost"><h4>Costs</h4><span>spread out</span><span>delayed</span><span>somewhere else</span></div>
+          </div>
+        </div>
+
+        <div class="pattern reveal">
+          <h3 class="mini-h">Same pattern, new tool</h3>
+          <div class="pattern-row">
+            <div class="pt"><i data-ico="drop"></i><b>Big dams</b><span class="g">✓ Power for cities</span><span class="c">✕ Villages flooded upstream</span></div>
+            <div class="pt"><i data-ico="factory"></i><b>Factories</b><span class="g">✓ Cheap goods</span><span class="c">✕ Smoke over the town next door</span></div>
+            <div class="pt hot"><i data-ico="chip"></i><b>AI</b><span class="g">✓ Answers in seconds</span><span class="c">✕ Costs in Memphis, Katanga, Nairobi</span></div>
+          </div>
+          <p class="note">Development is usually measured by who gains. This site tries to count who pays.</p>
+        </div>
+
+        <div class="decide reveal">
+          <h3>Would you still send it?</h3>
+          <div class="decide-btns">
+            <button type="button" class="btn btn-lg" data-decide="yes">Yes, but…</button>
+            <button type="button" class="btn btn-lg" data-decide="no">Not like this</button>
+          </div>
+          <p class="decide-out" id="decideOut"></p>
+        </div>
+
+        <div class="change reveal">
+          <h3 class="mini-h">What could change</h3>
+          <ol>
+            <li><i data-ico="chart"></i><b>Measure it</b><span>Audited energy and water labels per query.</span></li>
+            <li><i data-ico="pen"></i><b>Ask first</b><span>Consent, credit and pay for creators.</span></li>
+            <li><i data-ico="house"></i><b>Share locally</b><span>Fair rates and water limits where data centers land.</span></li>
+            <li><i data-ico="hourglass"></i><b>Make it last</b><span>Longer-lived chips, and makers that take back and recycle them.</span></li>
+          </ol>
+        </div>
+
+        <a class="back-top" href="#cloud">↑ Back to the surface</a>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT & SOURCES ============ -->
+    <section class="stage stage--sources" id="sources" data-stage="sources">
+      <div class="inner">
+        <div class="about">
+          <h3 class="mini-h">About this project</h3>
+          <div class="about-body">
+            <p>I'm a computer science student, and building things is how I think. This site follows one AI request back through the data center, the energy and water it uses, the minerals in the hardware, and the writers and artists whose work trained the model.</p>
+            <p>Each layer asks <em>who benefits?</em> and <em>who pays?</em> so the hidden costs read as one system instead of separate issues: a tool that saves one person time can put costs on communities and creators who never chose it.</p>
+          </div>
+        </div>
+
+        <h3 class="mini-h">Sources</h3>
+        <div class="sources" id="sourceList"></div>
+        <p class="note">Per-prompt numbers are estimates. Companies don't publish full data, so ranges are shown wherever sources disagree. Figures are from the sources above, as of December 2026.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span>Plain HTML, CSS &amp; JavaScript · hosted on GitHub Pages</span>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
