@@ -1,7 +1,3 @@
-/* =========================================================================
-   What's Behind a Prompt? — interactions
-   No libraries, no build step. Content comes from js/data.js.
-   ========================================================================= */
 (function () {
   'use strict';
 
@@ -19,9 +15,6 @@
 
   const state = { prompt: D.defaultPrompt, stage: 'cloud' };
 
-  /* =======================================================================
-     Icons: simple 24×24 line drawings, referenced by name
-     ======================================================================= */
   const ICONS = {
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
     users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 13.6c2.3.9 4 3.3 4 6.4"/>',
@@ -58,7 +51,6 @@
     n.outerHTML = ico(n.dataset.ico, n.className);
   });
 
-  /* ---------- shared observers ---------- */
   const revealIO = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); }
@@ -75,9 +67,6 @@
     $$('[data-prompt]').forEach(n => { n.textContent = '"' + trunc(state.prompt, +n.dataset.prompt || 60) + '"'; });
   }
 
-  /* =======================================================================
-     00 · HERO: the chat box
-     ======================================================================= */
   const input = $('#promptInput');
   const form = $('#chatForm');
   const thread = $('#chatThread');
@@ -95,7 +84,6 @@
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
   });
 
-  // Typewriter placeholder that cycles through sample prompts
   (async function cyclePlaceholder() {
     if (REDUCED) { input.placeholder = 'Ask anything…'; return; }
     let i = 0;
@@ -151,7 +139,6 @@
     return b;
   }
 
-  // A glowing orb drops out of your message and falls into the page
   function dropCapsule(from) {
     if (REDUCED) return;
     const r = from.getBoundingClientRect();
@@ -169,9 +156,6 @@
     ], { duration: 1300, easing: 'cubic-bezier(.55,0,.75,.35)' }).onfinish = () => c.remove();
   }
 
-  /* =======================================================================
-     Rail, stage switching, progress
-     ======================================================================= */
   const STAGES = D.stages.map(s => s.id);
   const railList = $('#railList');
   D.stages.forEach(s => {
@@ -185,7 +169,7 @@
     state.stage = id;
     document.body.dataset.stage = id;
     const idx = STAGES.indexOf(id);
-    const effective = idx === -1 ? STAGES.length : idx; // "sources" sits past the last rail stop
+    const effective = idx === -1 ? STAGES.length : idx;
     $$('li', railList).forEach((li, i) => {
       li.classList.toggle('active', i === idx);
       li.classList.toggle('passed', i < effective);
@@ -206,9 +190,6 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* =======================================================================
-     "Who benefits? Who pays?": icon tokens for each layer
-     ======================================================================= */
   const miniScale =
     '<svg class="lg-scale" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">' +
     '<path d="M32 12V36M22 37H42"/><g class="beam"><path d="M8 12H56"/><path d="M8 12L3 24H13Z M56 12L51 24H61Z"/></g></g></svg>';
@@ -243,9 +224,6 @@
     node.addEventListener('click', e => { const b = e.target.closest('.tok'); if (b) show(b); });
   });
 
-  /* =======================================================================
-     Count-up numbers
-     ======================================================================= */
   const countIO = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
@@ -262,9 +240,6 @@
   }, { threshold: 0.6 });
   $$('[data-count]').forEach(n => countIO.observe(n));
 
-  /* =======================================================================
-     01 · MACHINE: server racks + "counted in homes"
-     ======================================================================= */
   (function buildRacks() {
     const wrap = $('#racks');
     const n = window.innerWidth < 600 ? 4 : window.innerWidth < 1000 ? 6 : 8;
@@ -304,9 +279,6 @@
     h.innerHTML = Array.from({ length: n }, (_, i) => `<span style="--i:${i}">${ico('house')}</span>`).join('');
   });
 
-  /* =======================================================================
-     02 · POWER: towers, estimate strip, scaler with pictogram
-     ======================================================================= */
   (function buildTowers() {
     const svg = $('#towers');
     const xs = [150, 450, 750, 1050];
@@ -343,7 +315,7 @@
 
   (function buildStrip() {
     const strip = $('#strip');
-    const pos = v => ((Math.log10(v) + 1) / 2) * 100; // 0.1 Wh → 0%, 10 Wh → 100%
+    const pos = v => ((Math.log10(v) + 1) / 2) * 100;
     let html = '<div class="axis"></div>';
     [0.1, 0.3, 1, 3, 10].forEach(t => { html += `<div class="tick" style="left:${pos(t)}%"><span>${t} Wh</span></div>`; });
     D.estimates.forEach(e => {
@@ -393,7 +365,6 @@
       $('#soBig').textContent = fmtRange(lo, hi);
       $('#soCo2').innerHTML = `CO2e<b>${fmtMass(E.co2Low * s.n)} – ${fmtMass(E.co2High * s.n)}</b>`;
 
-      // pictogram: solid icons = low estimate, outline icons = high estimate
       const uLo = lo * s.per, uHi = hi * s.per;
       const solid = Math.max(1, Math.round(uLo / s.each));
       const total = Math.max(solid, Math.round(uHi / s.each));
@@ -407,9 +378,6 @@
     update();
   })();
 
-  /* =======================================================================
-     03 · WATER: ripples, bottle, pools
-     ======================================================================= */
   (function ripples() {
     const canvas = $('#ripples');
     if (!canvas || REDUCED) return;
@@ -501,9 +469,6 @@
   $('#pools').innerHTML = Array.from({ length: 9 }, (_, i) => `<span style="--i:${i}">${ico('pool')}</span>`).join('') +
     '<small>1 icon = 1,000 Olympic pools</small>';
 
-  /* =======================================================================
-     04 · EARTH: strata + periodic table
-     ======================================================================= */
   (function strata() {
     const svg = $('#strata');
     const W = 1200, H = 700;
@@ -558,9 +523,6 @@
     select(D.elements.findIndex(e => e.sym === 'Co'));
   })();
 
-  /* =======================================================================
-     05 · PEOPLE: fragments, bookshelf, mosaic, timeline
-     ======================================================================= */
   (function fragments() {
     if (REDUCED) return;
     const box = $('#fragments');
@@ -646,12 +608,7 @@
     `<li class="${t.todo ? 'todo-li' : ''}"><span class="tl-ico">${ico(t.icon)}</span><div><div class="tl-date">${t.date}</div><div class="tl-text">${t.text}</div></div></li>`
   ).join('');
 
-  /* =======================================================================
-     06 · LEDGER: world map of where the costs land
-     ======================================================================= */
   (function worldMap() {
-    // Land mask at 5° resolution. Each row is a band of latitude (77.5°N … 52.5°S);
-    // each pair is a run of land in degrees of longitude. Hand-drawn, so it's approximate.
     const LAND = [
       [[-105, -18], [10, 27], [95, 110]],
       [[-125, -72], [-56, -22], [52, 58], [68, 118], [122, 132]],
@@ -733,9 +690,6 @@
     map.addEventListener('mouseleave', () => { tip.hidden = true; $$('.pin', map).forEach(x => x.classList.remove('on')); });
   })();
 
-  /* =======================================================================
-     06 · LEDGER: weigh it yourself
-     ======================================================================= */
   (function weigh() {
     const W = {
       benefits: D.weigh.benefits.map(x => ({ ...x, w: 1 })),
@@ -820,9 +774,6 @@
     out.classList.add('show');
   }));
 
-  /* =======================================================================
-     Sources
-     ======================================================================= */
   (function sources() {
     const groups = {};
     D.sources.forEach(s => { (groups[s.stage] = groups[s.stage] || []).push(s); });

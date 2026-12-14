@@ -1,13 +1,3 @@
-/* =========================================================================
-   What's Behind a Prompt? — content & data
-   -------------------------------------------------------------------------
-   Almost everything you'd want to edit lives in this file: numbers, the
-   "who benefits / who pays" tokens, minerals, map pins, timeline,
-   sources. Anything with `todo: true` or `pending: true` renders as a dashed
-   "DRAFT · TO ADD" box on the page, so unfinished spots are easy to find.
-
-   Icons are named by key; see ICONS at the top of js/main.js for the list.
-   ========================================================================= */
 
 window.PROMPT_DATA = {
   defaultPrompt: 'write a poem about my cat',
@@ -30,7 +20,6 @@ window.PROMPT_DATA = {
     { id: 'ledger',  short: 'Ledger'  }
   ],
 
-  /* ---------- "Who benefits? Who pays?" tokens for each layer ---------- */
   ledgers: {
     machine: {
       benefits: [
@@ -89,7 +78,6 @@ window.PROMPT_DATA = {
     }
   },
 
-  /* ---------- 02 POWER: per-prompt estimates (Wh) ---------- */
   energy: { low: 0.24, high: 2.9, co2Low: 0.03, co2High: 1.16 },
 
   estimates: [
@@ -101,8 +89,6 @@ window.PROMPT_DATA = {
     { value: 0.17, who: 'A 10 W LED bulb for 1 minute', note: 'For comparison.', side: 'down', h: 96, ref: true }
   ],
 
-  /* Slider stops. The pictogram shows `icon`s: solid = low estimate, outline = high.
-     `per` converts Wh into the pictured unit; `each` is how many units one icon stands for. */
   scaleStops: [
     { label: 'Your prompt', sub: 'just this one', n: 1, icon: 'bulb', per: 1 / (10 / 60), each: 1, unit: 'minute of a 10 W LED bulb', unitPl: 'minutes of a 10 W LED bulb' },
     { label: 'You, all semester', sub: '~15 a day × 100 days', n: 1500, icon: 'phone', per: 1 / 15, each: 10, unit: 'phone charge', unitPl: 'phone charges' },
@@ -110,13 +96,11 @@ window.PROMPT_DATA = {
     { label: 'ChatGPT, one year', sub: 'at that same rate', n: 2.5e9 * 365, icon: 'house', per: 1 / 10500000, each: 10000, unit: 'US home for a year', unitPl: 'US homes, for a whole year' }
   ],
 
-  /* ---------- 03 WATER ---------- */
   water: {
-    google: 0.26,      // mL per prompt. Google 2025: on-site cooling only, Gemini median text prompt
-    li: 16.7           // mL per prompt. Li et al. 2023: 500 mL per ~10–50 responses (GPT-3); 30 = middle of range
+    google: 0.26,
+    li: 16.7
   },
 
-  /* ---------- 04 EARTH: periodic table of a prompt ---------- */
   elements: [
     { z: 14, sym: 'Si', name: 'Silicon', role: 'the chip',
       use: 'The chip itself: etched silicon wafers.',
@@ -180,8 +164,7 @@ window.PROMPT_DATA = {
       src: 'USGS Mineral Commodity Summaries 2025' }
   ],
 
-  /* ---------- 05 PEOPLE ---------- */
-  books: { spines: 197 }, // Books3: ~196,640 books → 1 spine per 1,000
+  books: { spines: 197 },
 
   shelfGenres: ['novels', 'memoir', 'poetry', 'textbooks', 'romance', 'sci-fi', 'children’s', 'history', 'mystery', 'essays', 'cookbooks', 'fantasy', 'self-help', 'translations'],
 
@@ -218,7 +201,6 @@ window.PROMPT_DATA = {
     { date: 'Now', icon: 'clock', text: 'Dozens of suits still open. No final word yet on whether training itself is legal.' }
   ],
 
-  /* ---------- 06 LEDGER: the map ---------- */
   mapPins: [
     { name: 'Silicon Valley', lat: 37.4, lon: -122.1, layer: 'benefit', line: 'Where most of the profit pools: AI labs, chip designers, investors.' },
     { name: 'Northern Virginia', lat: 39.0, lon: -77.5, layer: 'machine', line: 'The largest data-center market on Earth.' },
@@ -236,7 +218,6 @@ window.PROMPT_DATA = {
     { name: 'Nairobi, Kenya', lat: -1.3, lon: 36.8, layer: 'people', line: 'Labelers paid under $2/hr to filter the worst content.' }
   ],
 
-  /* ---------- 06 LEDGER: weigh it yourself ---------- */
   weigh: {
     benefits: [
       { who: 'You', icon: 'user', note: 'answers in seconds' },
@@ -263,7 +244,6 @@ window.PROMPT_DATA = {
     no: '<strong>One refusal won’t change the system.</strong> But every cost on this page became visible because someone refused to stay quiet about it.'
   },
 
-  /* ---------- Sources ---------- */
   sources: [
     { stage: 'Machine', text: 'Shehabi et al., 2024 United States Data Center Energy Usage Report, Lawrence Berkeley National Laboratory (Dec 2024).', url: 'https://eta.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report' },
     { stage: 'Machine', text: 'International Energy Agency, Energy and AI (2025).', url: 'https://www.iea.org/reports/energy-and-ai' },

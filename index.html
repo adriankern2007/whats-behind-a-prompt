@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What's Behind a Prompt?</title>
   <meta name="description" content="Follow one AI request down through the data center, the grid, the water, the earth, and the people whose work trained the model.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23141824'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%235b6cff'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2317150f'/%3E%3Crect x='6' y='12' width='20' height='9' fill='%23ffe04a' transform='rotate(-4 16 16)'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-stage="cloud">
@@ -16,18 +16,14 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span></span></div>
 
-  <!-- Layer navigation -->
   <nav class="rail" aria-label="Layers">
     <ol class="rail-list" id="railList"></ol>
   </nav>
 
   <main>
 
-    <!-- ============ 00 · THE PROMPT ============ -->
     <section class="stage stage--cloud" id="cloud" data-stage="cloud">
       <div class="sky" aria-hidden="true">
-        <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
-        <span class="cloud c4"></span><span class="cloud c5"></span>
       </div>
       <div class="inner hero">
         <p class="eyebrow">A descent in six layers</p>
@@ -56,9 +52,7 @@
       </div>
     </section>
 
-    <!-- ============ 01 · THE MACHINE ============ -->
     <section class="stage stage--machine" id="machine" data-stage="machine">
-      <div class="ghost-num" aria-hidden="true">01</div>
       <div class="inner">
         <header class="stage-head reveal">
           <div class="kicker"><span class="k-num">01</span><span>The Machine</span><span class="k-line"></span></div>
@@ -109,9 +103,7 @@
       </div>
     </section>
 
-    <!-- ============ 02 · POWER ============ -->
     <section class="stage stage--power" id="power" data-stage="power">
-      <div class="ghost-num" aria-hidden="true">02</div>
       <div class="inner">
         <header class="stage-head reveal">
           <div class="kicker"><span class="k-num">02</span><span>Power</span><span class="k-line"></span></div>
@@ -172,10 +164,8 @@
       </div>
     </section>
 
-    <!-- ============ 03 · WATER ============ -->
     <section class="stage stage--water" id="water" data-stage="water">
       <canvas class="ripples" id="ripples" aria-hidden="true"></canvas>
-      <div class="ghost-num" aria-hidden="true">03</div>
       <div class="inner">
         <header class="stage-head reveal">
           <div class="kicker"><span class="k-num">03</span><span>Water</span><span class="k-line"></span></div>
@@ -252,10 +242,8 @@
       </div>
     </section>
 
-    <!-- ============ 04 · EARTH ============ -->
     <section class="stage stage--earth" id="earth" data-stage="earth">
       <svg class="strata" id="strata" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <div class="ghost-num" aria-hidden="true">04</div>
       <div class="inner">
         <header class="stage-head reveal">
           <div class="kicker"><span class="k-num">04</span><span>Earth</span><span class="k-line"></span></div>
@@ -308,10 +296,8 @@
       </div>
     </section>
 
-    <!-- ============ 05 · PEOPLE ============ -->
     <section class="stage stage--people" id="people" data-stage="people">
       <div class="fragments" id="fragments" aria-hidden="true"></div>
-      <div class="ghost-num" aria-hidden="true">05</div>
       <div class="inner">
         <header class="stage-head reveal">
           <div class="kicker"><span class="k-num">05</span><span>People</span><span class="k-line"></span></div>
@@ -367,9 +353,7 @@
       </div>
     </section>
 
-    <!-- ============ 06 · THE LEDGER ============ -->
     <section class="stage stage--ledger" id="ledger" data-stage="ledger">
-      <div class="ghost-num" aria-hidden="true">06</div>
       <div class="inner">
         <header class="stage-head reveal">
           <div class="kicker"><span class="k-num">06</span><span>The Ledger</span><span class="k-line"></span></div>
@@ -432,7 +416,6 @@
       </div>
     </section>
 
-    <!-- ============ ABOUT & SOURCES ============ -->
     <section class="stage stage--sources" id="sources" data-stage="sources">
       <div class="inner">
         <div class="about">
