@@ -2,7 +2,7 @@
    What's Behind a Prompt? — content & data
    -------------------------------------------------------------------------
    Almost everything you'd want to edit lives in this file: numbers, the
-   "who benefits / who pays" tokens, minerals, places, map pins, timeline,
+   "who benefits / who pays" tokens, minerals, map pins, timeline,
    sources. Anything with `todo: true` or `pending: true` renders as a dashed
    "DRAFT · TO ADD" box on the page, so unfinished spots are easy to find.
 
@@ -29,15 +29,6 @@ window.PROMPT_DATA = {
     { id: 'people',  short: 'People'  },
     { id: 'ledger',  short: 'Ledger'  }
   ],
-
-  /* ---------- The receipt that prints as you descend ---------- */
-  receipt: {
-    machine: { title: '— 01 MACHINE —', lines: [['COMPUTE', 'a few GPU-sec'], ['CHIP DRAW', 'up to 700 W'], ['LOCATION', 'undisclosed']] },
-    power:   { title: '— 02 POWER —',   lines: [['ENERGY', '0.24–2.9 Wh'], ['CO2e', '0.03–1.2 g'], ['INDEP. AUDIT', 'none']] },
-    water:   { title: '— 03 WATER —',   lines: [['WATER', '0.26–50 mL'], ['RETURNED', 'evaporated']] },
-    earth:   { title: '— 04 EARTH —',   lines: [['ELEMENTS', 'dozens'], ['CONTINENTS', '4+'], ['HARDWARE LIFE', '~5 yrs']] },
-    people:  { title: '— 05 PEOPLE —',  lines: [['WORKS USED', 'millions'], ['CONSENT ASKED', 'none'], ['ROYALTY/PROMPT', '$0.00']] }
-  },
 
   /* ---------- "Who benefits? Who pays?" tokens for each layer ---------- */
   ledgers: {
@@ -124,21 +115,6 @@ window.PROMPT_DATA = {
     google: 0.26,      // mL per prompt. Google 2025: on-site cooling only, Gemini median text prompt
     li: 16.7           // mL per prompt. Li et al. 2023: 500 mL per ~10–50 responses (GPT-3); 30 = middle of range
   },
-
-  places: [
-    { name: 'The Dalles, Oregon', coords: '45.59° N · 121.18° W', icon: 'drop',
-      text: 'Google used over a quarter of the whole city’s water in 2021.',
-      pays: 'Residents & farmers' },
-    { name: 'Canelones, Uruguay', coords: '34.52° S · 56.28° W', icon: 'drop',
-      text: 'A Google data center was planned during the worst drought in 74 years, while taps ran salty.',
-      pays: 'Households rationing water' },
-    { name: 'Cerrillos, Chile', coords: '33.50° S · 70.71° W', icon: 'drop',
-      text: 'Residents took a planned Google data center to court. Its permit was partly reversed in 2024.',
-      pays: 'A drought-hit community' },
-    { name: 'Phoenix area, Arizona', coords: '33.42° N · 111.83° W', icon: 'drop',
-      text: 'A desert data-center boom on a shrinking Colorado River. Most sites don’t have to report their water use.',
-      pays: 'Desert cities facing Colorado River cuts' }
-  ],
 
   /* ---------- 04 EARTH: periodic table of a prompt ---------- */
   elements: [
@@ -235,13 +211,10 @@ window.PROMPT_DATA = {
 
   timeline: [
     { date: 'Jan 2023', icon: 'law', text: 'Artists sue Stability AI and Midjourney' },
-    { date: 'Jan 2023', icon: 'news', text: 'TIME: Kenyan labelers paid under $2/hr' },
     { date: 'Aug 2023', icon: 'news', text: 'The Atlantic exposes what’s inside Books3' },
-    { date: 'Sep 2023', icon: 'law', text: 'Authors Guild and 17 authors sue OpenAI' },
     { date: 'Dec 2023', icon: 'law', text: 'The New York Times sues OpenAI and Microsoft' },
     { date: 'Jun 2025', icon: 'civic', text: 'Judge: training can be fair use; pirating books isn’t' },
-    { date: 'Sep 2025', icon: 'dollar', text: 'Anthropic settles with authors: $1.5B, ~$3,000 a book' },
-    { date: 'Jul 2026', icon: 'civic', text: 'Court gives the Anthropic settlement final approval' },
+    { date: 'Sep 2025', icon: 'dollar', text: 'Anthropic settles with authors: $1.5B, ~$3,000 a book (approved 2026)' },
     { date: 'Now', icon: 'clock', text: 'Dozens of suits still open. No final word yet on whether training itself is legal.' }
   ],
 
@@ -323,7 +296,6 @@ window.PROMPT_DATA = {
     { stage: 'People', text: 'Perrigo, “OpenAI Used Kenyan Workers on Less Than $2 Per Hour,” TIME (Jan 2023).', url: 'https://time.com/6247678/openai-chatgpt-kenya-workers/' },
     { stage: 'People', text: 'Reisner, “Revealed: The Authors Whose Pirated Books Are Powering Generative AI,” The Atlantic (Aug 2023).', url: 'https://www.theatlantic.com/technology/archive/2023/08/books3-ai-meta-llama-pirated-books/675063/' },
     { stage: 'People', text: 'Schuhmann et al., LAION-5B: An open large-scale dataset for training next generation image-text models (2022).', url: 'https://arxiv.org/abs/2210.08402' },
-    { stage: 'People', text: 'Statement on AI Training, organized by Ed Newton-Rex (Oct 2024).', url: 'https://www.aitrainingstatement.org/' },
     { stage: 'People', text: 'Bloomberg Law, “Anthropic, Authors’ $1.5 Billion Deal Earns Final Approval” (July 2026).', url: 'https://news.bgov.com/litigation/anthropic-authors-1-5-billion-deal-receives-final-approval' },
     { stage: 'People', text: 'Press Gazette, “Publishers versus AI: All the copyright legal rulings so far” (tracker).', url: 'https://pressgazette.co.uk/media_law/ai-legal-rulings/' },
     { stage: 'Ledger', text: 'Kate Crawford, Atlas of AI: Power, Politics, and the Planetary Costs of Artificial Intelligence (Yale University Press, 2021).' }

@@ -21,25 +21,6 @@
     <ol class="rail-list" id="railList"></ol>
   </nav>
 
-  <!-- The receipt: prints line items as you descend -->
-  <aside class="receipt" id="receipt" aria-label="Your receipt">
-    <div class="receipt-paper" id="receiptPaper">
-      <div class="r-title">WHAT'S BEHIND<br>A PROMPT</div>
-      <div class="r-sub">itemized · open 24/7</div>
-      <div class="r-rule"></div>
-      <div class="r-row"><span>ORDER</span><span id="rOrder">#0000</span></div>
-      <div class="r-row"><span>DATE</span><span id="rDate"></span></div>
-      <div class="r-item">ITEM <span data-prompt="80">"write a poem about my cat"</span></div>
-      <div class="r-row r-price"><span>PRICE TO YOU</span><span>$0.00</span></div>
-      <div class="r-rule"></div>
-      <div class="r-lines" id="rLines" aria-live="polite"></div>
-      <div class="r-barcode" id="rBarcode" aria-hidden="true"></div>
-    </div>
-  </aside>
-  <button class="receipt-fab" id="receiptFab" aria-controls="receipt" aria-expanded="false">
-    Receipt <span class="badge" id="receiptCount">0</span>
-  </button>
-
   <main>
 
     <!-- ============ 00 · THE PROMPT ============ -->
@@ -122,21 +103,6 @@
             <div class="houses" data-n="100"></div>
           </div>
           <p class="note"><i data-ico="house"></i> = one average US home, running all day (~1.2 kW)</p>
-        </div>
-
-        <div class="where reveal">
-          <div class="where-row">
-            <span class="where-k">Usually built in</span>
-            <span class="pin-chip"><i data-ico="pin"></i>N. Virginia</span>
-            <span class="pin-chip"><i data-ico="pin"></i>Oregon</span>
-            <span class="pin-chip"><i data-ico="pin"></i>Iowa</span>
-            <span class="pin-chip"><i data-ico="pin"></i>Texas</span>
-            <span class="pin-chip"><i data-ico="pin"></i>Arizona</span>
-          </div>
-          <div class="where-row">
-            <span class="where-k">Because of</span>
-            <span class="why-chip">cheap land</span><span class="why-chip">cheap power</span><span class="why-chip">tax breaks</span>
-          </div>
         </div>
 
         <div class="ledger" data-ledger="machine"></div>
@@ -282,9 +248,6 @@
           </div>
         </div>
 
-        <h3 class="mini-h reveal">Where the water comes from</h3>
-        <div class="places" id="places"></div>
-
         <div class="ledger" data-ledger="water"></div>
       </div>
     </section>
@@ -388,11 +351,6 @@
               <p>paid to workers in Kenya to read and label the worst of the internet, so the chatbot stays polite.</p>
               <cite>TIME, January 2023</cite>
             </div>
-            <figure class="panel quote reveal">
-              <blockquote>“A major, unjust threat to the livelihoods of the people behind those works.”</blockquote>
-              <figcaption><b>30,000+</b> writers, artists, musicians and actors signed this about training AI on their work without a license.</figcaption>
-              <cite>Statement on AI Training, Oct 2024</cite>
-            </figure>
             <div class="panel three-cs reveal">
               <p class="kicker-sm">What would make it fair</p>
               <div class="cs-row">
@@ -428,7 +386,7 @@
           <div class="map-count" id="mapCount"></div>
         </div>
 
-        <h3 class="mini-h reveal" style="margin-top:110px">Now weigh it. Click a name to change how much it counts.</h3>
+        <h3 class="mini-h reveal" style="margin-top:80px">Now weigh it. Click a name to change how much it counts.</h3>
         <div class="weigh reveal">
           <div class="weigh-col" id="wBenefits"><h4><span class="arr">↑</span> Benefits</h4><div class="w-list"></div></div>
           <div class="weigh-scale">
@@ -443,21 +401,12 @@
         <div class="paradox reveal">
           <p class="kicker-sm">The paradox of development</p>
           <p class="paradox-line">A tool that saves you minutes can cost people who never chose it.</p>
-          <div class="contrast">
-            <div class="ct gain"><h4>Benefits</h4><span>concentrated</span><span>immediate</span><span>visible</span></div>
-            <div class="ct-vs">vs</div>
-            <div class="ct cost"><h4>Costs</h4><span>spread out</span><span>delayed</span><span>somewhere else</span></div>
-          </div>
-        </div>
-
-        <div class="pattern reveal">
-          <h3 class="mini-h">Same pattern, new tool</h3>
           <div class="pattern-row">
             <div class="pt"><i data-ico="drop"></i><b>Big dams</b><span class="g">✓ Power for cities</span><span class="c">✕ Villages flooded upstream</span></div>
             <div class="pt"><i data-ico="factory"></i><b>Factories</b><span class="g">✓ Cheap goods</span><span class="c">✕ Smoke over the town next door</span></div>
             <div class="pt hot"><i data-ico="chip"></i><b>AI</b><span class="g">✓ Answers in seconds</span><span class="c">✕ Costs in Memphis, Katanga, Nairobi</span></div>
           </div>
-          <p class="note">Development is usually measured by who gains. This site tries to count who pays.</p>
+          <p class="note">Same pattern, new tool. Development is usually measured by who gains. This site tries to count who pays.</p>
         </div>
 
         <div class="decide reveal">

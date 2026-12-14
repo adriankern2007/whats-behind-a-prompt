@@ -18,12 +18,12 @@ Plain HTML, CSS and JavaScript. No build step and no libraries.
 | **00 Prompt** | Type or pick a prompt, get an instant answer, then drop into the descent |
 | **01 Machine** | Server racks your prompt flashes through; a rack counted in houses (old rack = 7 homes, AI rack = 100) |
 | **02 Power** | Per-prompt energy estimates on one scale, a slider that multiplies them into bulbs, phones and homes, and who pays for the grid |
-| **03 Water** | Fill a bottle one prompt at a time; The Dalles, Uruguay, Chile and Phoenix |
+| **03 Water** | Fill a bottle one prompt at a time, then see what Google and Microsoft's data centers drink |
 | **04 Earth** | A clickable periodic table of a prompt (12 elements), Taiwan's 2021 drought, e-waste |
 | **05 People** | Books3 as a bookshelf, LAION-5B as a mosaic, the lawsuits timeline, the "three Cs" |
 | **06 Ledger** | A world map of where profit pools and where costs land, a scale you weigh yourself, and what could change |
 
-A receipt prints a line item at every layer. The price to you stays $0.00.
+Every layer ends with a ledger: who chose to benefit, and who never got asked.
 
 ## Run it locally
 
@@ -41,8 +41,8 @@ Then visit http://localhost:8000.
 | --- | --- |
 | `index.html` | Page structure and most of the written copy |
 | `css/style.css` | All styling. Each layer has its own colour palette at the top of the file |
-| `js/data.js` | Content and numbers: receipt lines, who benefits / who pays, estimates, places, elements, timeline, map pins, sources |
-| `js/main.js` | Interactions and drawings: icons, chat box, receipt, racks, pictograms, power lines, bottle, periodic table, bookshelf, mosaic, world map, scale |
+| `js/data.js` | Content and numbers: who benefits / who pays, estimates, elements, timeline, map pins, sources |
+| `js/main.js` | Interactions and drawings: icons, chat box, racks, pictograms, power lines, bottle, periodic table, bookshelf, mosaic, world map, scale |
 
 ## About the numbers
 

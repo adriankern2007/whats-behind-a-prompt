@@ -17,7 +17,7 @@
   const num = (n, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const round2 = n => Number(n.toPrecision(2)).toLocaleString('en-US');
 
-  const state = { prompt: D.defaultPrompt, stage: 'cloud', printed: new Set() };
+  const state = { prompt: D.defaultPrompt, stage: 'cloud' };
 
   /* =======================================================================
      Icons: simple 24×24 line drawings, referenced by name
@@ -190,8 +190,6 @@
       li.classList.toggle('active', i === idx);
       li.classList.toggle('passed', i < effective);
     });
-    document.body.classList.toggle('descended', effective >= 1);
-    for (let i = 1; i <= Math.min(effective, STAGES.length - 1); i++) queueStage(STAGES[i]);
   }
 
   const stageIO = new IntersectionObserver(entries => {
@@ -207,83 +205,6 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-
-  /* =======================================================================
-     The receipt
-     ======================================================================= */
-  const rLines = $('#rLines');
-  const paper = $('#receiptPaper');
-  let lineCount = 0;
-  $('#rOrder').textContent = '#' + String(Math.floor(rand(1000, 9999)));
-  $('#rDate').textContent = new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-
-  const bc = $('#rBarcode');
-  for (let i = 0; i < 58; i++) {
-    const b = document.createElement('i');
-    b.style.width = pick([1, 1, 1, 2, 2, 3]) + 'px';
-    b.style.marginRight = pick([0, 1, 1, 2]) + 'px';
-    bc.append(b);
-  }
-
-  const queue = [];
-  let busy = false;
-  function queueStage(id) {
-    if (state.printed.has(id)) return;
-    state.printed.add(id);
-    if (id === 'ledger') queue.push(printTotal);
-    else if (D.receipt[id]) queue.push(() => printSection(D.receipt[id]));
-    pump();
-  }
-  async function pump() {
-    if (busy) return;
-    busy = true;
-    while (queue.length) await queue.shift()();
-    busy = false;
-  }
-  async function printSection(r) {
-    const h = document.createElement('div');
-    h.className = 'r-sec'; h.textContent = r.title;
-    rLines.append(h);
-    for (const [k, v] of r.lines) await typeLine(k, v);
-  }
-  async function typeLine(k, v, cls = '') {
-    const line = document.createElement('div');
-    line.className = 'r-line ' + cls;
-    line.innerHTML = '<span class="k"></span><span class="lead"></span><span class="v"></span>';
-    rLines.append(line);
-    await typeInto(line.children[0], k);
-    await typeInto(line.children[2], v);
-    lineCount++;
-    $('#receiptCount').textContent = lineCount;
-    paper.scrollTop = paper.scrollHeight;
-    if (!REDUCED) paper.animate([{ transform: 'translateY(-2px)' }, { transform: 'none' }], { duration: 140 });
-  }
-  async function typeInto(node, text) {
-    if (REDUCED) { node.textContent = text; return; }
-    for (let i = 1; i <= text.length; i++) { node.textContent = text.slice(0, i); await sleep(15); }
-  }
-  async function printTotal() {
-    const rule = document.createElement('div');
-    rule.className = 'r-rule';
-    rLines.append(rule);
-    await typeLine('SUBTOTAL (YOU)', '$0.00', 'strong');
-    await typeLine('PAID ELSEWHERE', 'see above', 'strong');
-    const t = document.createElement('div');
-    t.className = 'r-thanks';
-    t.innerHTML = '*** THANK YOU ***<br>COSTS NOT INCLUDED<br>IN PRICE';
-    rLines.append(t);
-    bc.classList.add('show');
-    setTimeout(() => { paper.scrollTop = paper.scrollHeight; }, 850);
-  }
-
-  const fab = $('#receiptFab');
-  fab.addEventListener('click', () => {
-    const open = document.body.classList.toggle('receipt-open');
-    fab.setAttribute('aria-expanded', String(open));
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { document.body.classList.remove('receipt-open'); fab.setAttribute('aria-expanded', 'false'); }
-  });
 
   /* =======================================================================
      "Who benefits? Who pays?": icon tokens for each layer
@@ -487,7 +408,7 @@
   })();
 
   /* =======================================================================
-     03 · WATER: ripples, bottle, pools, places
+     03 · WATER: ripples, bottle, pools
      ======================================================================= */
   (function ripples() {
     const canvas = $('#ripples');
@@ -579,14 +500,6 @@
 
   $('#pools').innerHTML = Array.from({ length: 9 }, (_, i) => `<span style="--i:${i}">${ico('pool')}</span>`).join('') +
     '<small>1 icon = 1,000 Olympic pools</small>';
-
-  $('#places').innerHTML = D.places.map(p => `
-    <article class="place ${p.todo ? 'todo' : 'panel'} reveal">
-      <div class="coords">${p.coords}</div>
-      <h4>${p.name}</h4>
-      <p>${p.text}</p>
-      <div class="place-pays">${ico('users')}<span><b>Pays:</b> ${p.pays}</span></div>
-    </article>`).join('');
 
   /* =======================================================================
      04 · EARTH: strata + periodic table
